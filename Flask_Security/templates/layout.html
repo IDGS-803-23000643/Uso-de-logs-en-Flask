@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ejemplo de Autenticacion con Flask</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.7.2/css/bulma.min.css">
+    <style>
+        :root {
+            --hero-background: linear-gradient(135deg, #0f766e 0%, #155e75 45%, #1e293b 100%);
+            --panel-background: rgba(255, 255, 255, 0.92);
+            --panel-text: #0f172a;
+            --panel-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
+        }
+
+        html,
+        body {
+            min-height: 100%;
+            background: #dff3ee;
+        }
+
+        .hero.is-primary {
+            background: var(--hero-background);
+        }
+
+        .navbar,
+        .hero.is-primary .navbar-menu,
+        .hero.is-primary .navbar-brand {
+            background: transparent;
+        }
+
+        .navbar-item,
+        .hero .title,
+        .hero .subtitle,
+        .hero strong {
+            color: #ffffff;
+        }
+
+        .navbar-item:hover {
+            background: rgba(255, 255, 255, 0.14) !important;
+        }
+
+        .box {
+            background: var(--panel-background);
+            border-radius: 18px;
+            box-shadow: var(--panel-shadow);
+        }
+
+        .box,
+        .box .title,
+        .box .subtitle,
+        .box p,
+        .box label {
+            color: var(--panel-text);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero is-primary is-fullheight">
+        <div class="hero-head">
+            <nav class="navbar">
+                <div class="container">
+                    <div id="navbarMenuHeroA" class="navbar-menu">
+                        <div class="navbar-end">
+                            <a href="{{ url_for('main.index') }}" class="navbar-item">Inicio</a>
+                            {% if current_user.is_authenticated %}
+                            <a href="{{ url_for('main.profile') }}" class="navbar-item">Perfil de usuario</a>
+                            {% endif %}
+                            {% if not current_user.is_authenticated %}
+                            <a href="{{ url_for('auth.login') }}" class="navbar-item">Login</a>
+                            <a href="{{ url_for('auth.register') }}" class="navbar-item">Registro</a>
+                            {% endif %}
+                            {% if current_user.is_authenticated %}
+                            <a href="{{ url_for('auth.logout') }}" class="navbar-item">Cerrar sesion</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <div class="hero-body">
+            <div class="container has-text-centered">
+                {% block content %}
+                {% endblock %}
+            </div>
+        </div>
+    </section>
+</body>
+</html>

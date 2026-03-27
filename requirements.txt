@@ -1,0 +1,9 @@
+Flask
+FLask-Security-Too 
+Flask-SQLAlchemy
+Flask-Mail
+email-validator
+mysqlclient
+cryptography
+argon2-cffi
+bcrypt
